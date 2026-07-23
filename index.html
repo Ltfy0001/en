@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ltfy info</title>
+    <style>
+        /* 全域樣式與純黑星空背景 */
+        body {
+            background-color: #000000;
+            /* CSS 漸層模擬繁星點點的純黑星空 */
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px), radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px, 350px 350px;
+            background-position: 0 0, 40px 60px;
+            color: #e0dbec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 上方個人資訊區 */
+        .profile-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .discord-btn {
+            background-color: #16161a;
+            color: #e0dbec;
+            border: 1px solid #33333b;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .discord-btn:hover {
+            background-color: #24242b;
+        }
+
+        .title {
+            font-size: 36px;
+            margin: 15px 0 0 0;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 121, 198, 0.5);
+        }
+
+        /* 區塊分類標題 */
+        .section-title {
+            width: 100%;
+            max-width: 650px;
+            font-size: 12px;
+            color: #6272a4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 25px 0 10px 10px;
+        }
+
+        /* 連結卡片主體 */
+        .script-card {
+            background: rgba(15, 15, 20, 0.85);
+            border: 1px solid rgba(255, 121, 198, 0.2);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-info h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #ffffff;
+        }
+
+        .card-info p {
+            margin: 5px 0 0 0;
+            font-size: 12px;
+            color: #ff79c6;
+        }
+
+        .game-badge {
+            background: rgba(255, 121, 198, 0.1);
+            border: 1px solid #ff79c6;
+            color: #ff79c6;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* 網址與複製按鈕區塊 */
+        .code-container {
+            background: #050508;
+            border: 1px solid #222227;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .code-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            color: #50fa7b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-right: 15px;
+        }
+
+        .copy-btn {
+            background: #ff79c6;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #ff92d0;
+            box-shadow: 0 0 8px rgba(255, 121, 198, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 個人資訊區 -->
+    <div class="profile-container">
+        <button class="discord-btn" onclick="window.open('https://discord.gg/M5Fh2D8gva')">Join Discord</button>
+        <br>
+        <h1 class="title">ltfy info</h1>
+    </div>
+
+    <!-- 分類標題 -->
+    <div class="section-title">My Social Media</div>
+
+    <!-- 卡片 1：YouTube -->
+    <div class="script-card">
+        <div class="card-header">
+            <div class="card-info">
+                <h3>YouTube</h3>
+                <p>Welcome to my YouTube channel!</p>
+            </div>
+            <div class="game-badge">LIVE</div>
+        </div>
+        <div class="code-container">
+            <div class="code-text" id="url1">https://www.youtube.com/@ltfyhh7</div>
+            <button class="copy-btn" onclick="copyText('url1', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- 卡片 2：Twitch -->
+    <div class="script-card">
+        <div class="card-header">
+            <div class="card-info">
+                <h3>Twitch</h3>
+                <p>Welcome to my Twitch live stream!</p>
+            </div>
+            <div class="game-badge">STREAM</div>
+        </div>
+        <div class="code-container">
+            <div class="code-text" id="url2">https://www.twitch.tv/ltfy_01</div>
+            <button class="copy-btn" onclick="copyText('url2', this)">Copy</button>
+        </div>
+    </div>
+
+    <!-- 複製功能的 JavaScript -->
+    <script>
+        function copyText(elementId, button) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "Copied!";
+                button.style.background = "#50fa7b";
+                button.style.color = "#000000";
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.background = "#ff79c6";
+                    button.style.color = "#ffffff";
+                }, 1500);
+            }).catch(err => {
+                console.error('Copy failed: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
